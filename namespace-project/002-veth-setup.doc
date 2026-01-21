@@ -1,0 +1,34 @@
+A veth pair is:
+
+two virtual Ethernet interfaces connected back-to-back
+
+command : 
+
+ip link add veth-ns1 type veth peer name veth-ns2
+
+moving one end to veth to ns1 : 
+ip link set veth-ns1 netns ns1
+ip link set veth-ns2 netns ns2
+
+
+bring up the network interfaces : 
+ip netns exec ns1 ip link set veth-ns1 up
+ip netns exec ns2 ip link set veth-ns2 up
+
+
+verify the interface:
+ip netns exec ns1 ip link show veth-ns1
+ip netns exec ns2 ip link show veth-ns2
+
+
+// STATE
+veth pair exists
+each end is in its own namespace
+both interfaces are UP
+still no IP addresses
+still no communication
+
+
+Adding Ip addresses: 
+ip netns exec ns1 ip addr add 10.0.0.1/24 dev veth-ns1
+ip netns exec ns2 ip addr add 10.0.0.2/24 dev veth-ns2

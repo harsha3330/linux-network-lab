@@ -1,0 +1,15 @@
+Command to add new network namespace:
+ip netns add ns1
+ip netns add ns2
+
+Command to list network namespace
+ip netns list
+
+Run command in network namespace 
+ip [-all] netns exec [NAME] cmd ...
+
+
+Bring up the lo device 
+ip netns exec ns1 ip link set lo up
+
+(I can talk to myself over the network , localhost )
